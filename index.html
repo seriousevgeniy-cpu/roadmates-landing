@@ -1129,6 +1129,13 @@
         gap: 24px;
       }
 
+      /* In a column the 480px / 420px flex-basis would act as a HEIGHT and leave empty gaps. */
+      .hero-content,
+      .hero-image {
+        flex-basis: auto;
+        width: 100%;
+      }
+
       .hero-image img {
         height: 240px;
       }
@@ -1196,6 +1203,78 @@
       }
     }
 
+    /* ============ HOW IT WORKS + ROUTES ============ */
+    .how {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .how h2 { font-size: 1.9em; margin-bottom: 24px; }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+
+    .how-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .how-card:hover { transform: translateY(-4px); border-color: var(--mint); }
+
+    .how-num {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gradient-mint);
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .how-card h3 { font-size: 1.12em; margin-bottom: 6px; }
+    .how-card p { color: var(--text-secondary); font-size: 0.95em; }
+
+    .routes { margin-top: 36px; }
+    .routes h3 { font-size: 1.35em; margin-bottom: 6px; }
+    .routes p { color: var(--text-secondary); margin-bottom: 16px; }
+
+    .route-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .route-chip {
+      font: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(29, 233, 182, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .route-chip:hover { background: rgba(29, 233, 182, 0.22); transform: translateY(-2px); }
+
+    @media (max-width: 768px) {
+      .how-grid { grid-template-columns: 1fr; }
+    }
+
     /* ============ ANIMATIONS ============ */
     @keyframes fadeIn {
       from {
@@ -1222,6 +1301,9 @@
     .role-card:nth-child(3) { animation-delay: 0.3s; }
 
   </style>
+  <!-- New Year look: on from 1 Dec to 14 Jan by itself (see newyear.js) -->
+  <link rel="stylesheet" href="newyear.css">
+  <script src="newyear.js"></script>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -1259,6 +1341,14 @@
 
   <!-- ============ HERO SECTION ============ -->
   <section class="hero">
+    <div class="ny-top ny-only">
+      <div class="ny-badge">🎄 <span data-ny-greeting>С Новым годом!</span><img src="image/ny/solar-sign.svg" alt="Солярный знак Хакасии"></div>
+      <button type="button" class="ny-music" id="nyMusicBtn" aria-pressed="false">
+        <span class="ny-music-icon" aria-hidden="true">🎵</span>
+        <span class="ny-music-label">Включить новогоднюю музыку</span>
+      </button>
+    </div>
+
     <div class="hero-top">
       <div class="hero-content">
         <h1>
@@ -1269,10 +1359,14 @@
         <p class="hero-subtitle">
           Сервис поиска попутчиков с элементами социальной сети, для совместных поездок, отдыха, путешествий.
         </p>
+        <p class="ny-line ny-only">Домой на праздники — вместе! Найдите попутчиков к новогоднему столу 🎁</p>
       </div>
 
       <div class="hero-image">
-        <img src="image/hero-couple.png" alt="Попутчики RoadMates счастливо едут на машине на фоне гор">
+        <!-- Two photos: winter in the New Year season, the usual one the rest of the year.
+             loading="lazy" keeps the hidden one from being downloaded. -->
+        <img class="hero-photo-usual" src="image/hero-couple.png" alt="Попутчики RoadMates счастливо едут на машине на фоне гор" loading="lazy">
+        <img class="hero-photo-ny ny-only" src="image/ny/hero-sleigh.webp" width="1672" height="941" alt="Попутчики RoadMates в новогодних шапках едут на санях в Больших Арбатах" loading="lazy">
       </div>
     </div>
 
@@ -1969,6 +2063,78 @@
 
 
 
+  <!-- ============ NEW YEAR SCENE (in season only) ============ -->
+  <section class="ny-scene ny-only" aria-label="Новогоднее поздравление">
+    <div class="ny-scene-mountains"></div>
+    <img class="ny-scene-sun" src="image/ny/solar-sign.svg" alt="Солярный знак Хакасии">
+    <p class="ny-scene-title">Тёплой дороги и своих людей рядом в новом году!</p>
+    <div class="ny-scene-firs"></div>
+    <!-- Drives left to right: the car leads, Ded Moroz follows, the bear on skis brings up the rear. -->
+    <div class="ny-convoy">
+      <img class="ny-convoy-bear" src="image/ny/bear-skier.svg" alt="Медведь на лыжах">
+      <img class="ny-convoy-santa" src="image/ny/santa-sleigh.svg" alt="Дед Мороз на санях с оленями">
+      <img class="ny-convoy-car" src="image/ny/car.svg" alt="">
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how">
+    <h2>Как это работает</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <span class="how-num">1</span>
+        <h3>Найдите или опубликуйте поездку</h3>
+        <p>Водитель вы или пассажир: укажите, откуда, куда и когда вам нужно.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-num">2</span>
+        <h3>Отправьте запрос и спишитесь</h3>
+        <p>Посмотрите профиль попутчика, подпишитесь на него и договоритесь о деталях в чате.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-num">3</span>
+        <h3>Поезжайте вместе</h3>
+        <p>Расходы на дорогу можно разделить, а после поездки оставить друг другу отзыв.</p>
+      </div>
+    </div>
+
+    <div class="routes">
+      <h3>Куда едем?</h3>
+      <p>Нажмите на маршрут, и он подставится в поиск наверху.</p>
+      <div class="route-chips" id="routeChips">
+        <button type="button" class="route-chip" data-from="Абакан" data-to="Красноярск">Абакан → Красноярск</button>
+        <button type="button" class="route-chip" data-from="Красноярск" data-to="Абакан">Красноярск → Абакан</button>
+        <button type="button" class="route-chip" data-from="Абакан" data-to="Саяногорск">Абакан → Саяногорск</button>
+        <button type="button" class="route-chip" data-from="Абакан" data-to="Аскиз">Абакан → Аскиз</button>
+        <button type="button" class="route-chip" data-from="Абакан" data-to="Новосибирск">Абакан → Новосибирск</button>
+        <button type="button" class="route-chip" data-from="Астана" data-to="Караганда">Астана → Караганда</button>
+      </div>
+    </div>
+  </section>
+  <script>
+    // A route chip fills Откуда / Куда and goes up to the search. The city ids are looked up
+    // best-effort; without them the app finds the city by its name.
+    document.getElementById('routeChips').addEventListener('click', function (e) {
+      var chip = e.target.closest('.route-chip');
+      if (!chip) return;
+      ['from', 'to'].forEach(function (side) {
+        var input = document.getElementById(side + 'Input');
+        var name = chip.getAttribute('data-' + side);
+        input.value = name;
+        delete input.dataset.settlementId;
+        fetch(SETTLEMENTS_API_BASE + '/api/settlements?q=' + encodeURIComponent(name) + '&limit=1')
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            var first = data.settlements && data.settlements[0];
+            if (first && first.nameRu === name && input.value === name) input.dataset.settlementId = first.id;
+          })
+          .catch(function () {});
+      });
+      ymGoal('route_chip');
+      document.getElementById('searchForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+
   <!-- ============ SIGN-IN / SIGN-UP CTA ============ -->
   <section class="join-cta">
     <h2>Присоединяйтесь к RoadMates</h2>
@@ -2005,6 +2171,10 @@
 
   <!-- ============ FOOTER ============ -->
   <footer>
+    <div class="ny-khakassia ny-only">
+      <img src="image/ny/flag-khakassia.svg" alt="Флаг Республики Хакасия">
+      <span>Изеннер! <span data-ny-greeting>С Новым годом!</span> С теплом из Хакасии.</span>
+    </div>
     <div class="footer-content">
       <div>&copy; 2026 RoadMates · Хакасия, Россия - Астана, Казахстан</div>
       <div style="margin-top:6px;font-size:12px;opacity:.7">Сайт использует Яндекс Метрику для анализа посещаемости. <a href="https://rider.roadmates.app/privacy" style="color:inherit;text-decoration:underline">Политика конфиденциальности</a></div>

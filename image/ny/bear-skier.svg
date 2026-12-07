@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 120" width="130" height="120">
+<style>
+  .poleA,.poleB{animation:push 1s ease-in-out infinite alternate}
+  .poleB{animation-direction:alternate-reverse}
+  .body{animation:sway .5s ease-in-out infinite alternate}
+  @keyframes push{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
+  @keyframes sway{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+  @media (prefers-reduced-motion:reduce){.poleA,.poleB,.body{animation:none}}
+</style>
+<path d="M6 109h96q14 0 20-11" stroke="#1f9fd6" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M18 115h96q10 0 13-9" stroke="#e0303c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<g class="poleB" style="transform-origin:70px 66px"><path d="M70 66L44 112" stroke="#8fa6bd" stroke-width="3.4" stroke-linecap="round"/><circle cx="48" cy="105" r="4" fill="none" stroke="#8fa6bd" stroke-width="2.4"/></g>
+<g class="body">
+  <path d="M42 80q-10 12-8 28h14q0-12 9-18z" fill="#6b4126"/>
+  <path d="M60 82q4 14 2 28h14q4-18-2-32z" fill="#7c4d2d"/>
+  <ellipse cx="57" cy="66" rx="24" ry="28" fill="#8a5934" transform="rotate(16 57 66)"/>
+  <ellipse cx="64" cy="72" rx="12" ry="17" fill="#b98a5e" transform="rotate(16 64 72)"/>
+  <circle cx="34" cy="80" r="6" fill="#8a5934"/>
+  <circle cx="62" cy="18" r="7.5" fill="#8a5934"/><circle cx="62" cy="18" r="3.5" fill="#c99a6e"/>
+  <circle cx="90" cy="19" r="7.5" fill="#8a5934"/><circle cx="90" cy="19" r="3.5" fill="#c99a6e"/>
+  <circle cx="76" cy="33" r="19" fill="#8a5934"/>
+  <ellipse cx="89" cy="39" rx="11" ry="8.5" fill="#d5ab7e"/>
+  <ellipse cx="97" cy="35.5" rx="4.5" ry="3.6" fill="#23150c"/>
+  <path d="M88 43q5 3 9 0" stroke="#23150c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <circle cx="81" cy="28" r="2.6" fill="#17100a"/><circle cx="81.8" cy="27.2" r=".9" fill="#fff"/>
+  <path d="M58 46q18 14 34 4l-2 9q-18 9-33-4z" fill="#1de9b6"/>
+  <path d="M62 51L36 56l3 9 26-6z" fill="#14c79c"/>
+  <path d="M68 62q10 8 18 6" stroke="#7c4d2d" stroke-width="12" fill="none" stroke-linecap="round"/>
+</g>
+<g class="poleA" style="transform-origin:87px 68px"><path d="M87 58l-8 54" stroke="#cfe0f2" stroke-width="3.6" stroke-linecap="round"/><circle cx="80" cy="104" r="4" fill="none" stroke="#cfe0f2" stroke-width="2.4"/></g>
+<circle cx="87" cy="68" r="6.5" fill="#6b4126"/>
+</svg>

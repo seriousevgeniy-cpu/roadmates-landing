@@ -1,0 +1,319 @@
+/* New Year look. Everything here is scoped to html.ny, which newyear.js sets only in season. */
+
+.ny-only { display: none; }
+
+html.ny body {
+  background:
+    radial-gradient(900px 520px at 12% 0%, rgba(86, 140, 255, 0.22), transparent 70%),
+    radial-gradient(800px 480px at 92% 8%, rgba(29, 233, 182, 0.16), transparent 70%),
+    var(--navy);
+}
+
+/* ---- Snow ---- */
+.ny-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 120;
+}
+
+.ny-snow-toggle {
+  display: block;
+  margin: 16px auto 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.ny-snow-toggle:hover { color: var(--mint); border-color: var(--mint); }
+
+/* ---- Garland under the header ---- */
+html.ny header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 20px;
+  pointer-events: none;
+  background-image: url("image/ny/garland.svg");
+  background-repeat: repeat-x;
+  background-size: 160px 20px;
+  animation: nyTwinkle 1.8s steps(2, jump-none) infinite;
+}
+
+@keyframes nyTwinkle {
+  0% { filter: none; }
+  100% { filter: brightness(1.35) saturate(1.3) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)); }
+}
+
+/* ---- Santa hat on the logo ---- */
+html.ny .logo { position: relative; }
+
+html.ny .logo::after {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: -9px;
+  width: 30px;
+  height: 24px;
+  background: url("image/ny/santa-hat.svg") center / contain no-repeat;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+/* ---- Hero: greeting, line under the subtitle, winter photo ---- */
+html.ny .ny-top.ny-only {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-bottom: 28px;
+}
+
+html.ny .ny-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1.05em;
+  color: #fff;
+  background: linear-gradient(120deg, #c4172c 0%, #e8434f 55%, #c4172c 100%);
+  box-shadow: 0 10px 30px rgba(232, 67, 79, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+html.ny .ny-line.ny-only {
+  display: block;
+  margin-top: 16px;
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #ffd76a;
+}
+
+/* The winter photo replaces the usual one. It keeps its own 16:9 shape, so the village sign on
+   the right is never cropped off; the column is widened so the picture does not get smaller. */
+/* .ny-only alone loses to '.hero-image img { display: block }', so hide the winter photo explicitly. */
+html:not(.ny) .hero-image img.ny-only { display: none; }
+html.ny .hero-photo-usual { display: none; }
+html.ny .hero-image img.ny-only { display: block; height: auto; aspect-ratio: 1672 / 941; }
+
+@media (min-width: 769px) {
+  html.ny .hero-content { flex-basis: 420px; }
+  html.ny .hero-image { flex-basis: 580px; }
+}
+
+html.ny .hero-image img {
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 6px rgba(196, 23, 44, 0.65), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ---- Winter scene: mountains, sun-sign of Khakassia, firs, a car taking a tree home ---- */
+html.ny .ny-scene.ny-only {
+  display: block;
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.ny-scene-mountains {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 34px;
+  height: 180px;
+  background: url("image/ny/mountains.svg") center bottom / 100% 100% no-repeat;
+}
+
+.ny-scene-sun {
+  position: absolute;
+  top: 8px;
+  right: 9%;
+  width: 84px;
+  height: 84px;
+  filter: drop-shadow(0 0 18px rgba(245, 197, 24, 0.75));
+}
+
+.ny-scene-firs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: url("image/ny/firs.svg") left bottom / 400px 120px repeat-x;
+}
+
+.ny-convoy {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 132px;
+  width: max-content;
+  /* Starts part-way along, so someone scrolling down does not see an empty road. */
+  animation: nyDrive 31s linear -14s infinite;
+}
+
+.ny-convoy img { display: block; }
+.ny-convoy-bear { width: 115px; }
+.ny-convoy-santa { width: 300px; }
+.ny-convoy-car { width: 170px; }
+
+@keyframes nyDrive {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100vw); }
+}
+
+.ny-scene-title {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  right: 120px;
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 1.5em;
+  font-weight: 800;
+  line-height: 1.35;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- Khakassia signature ---- */
+html.ny .ny-khakassia.ny-only {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+  color: var(--text-secondary);
+  font-size: 1.05em;
+}
+
+.ny-khakassia img {
+  width: 84px;
+  height: 42px;
+  border-radius: 5px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Join block gets a festive frame ---- */
+html.ny .join-cta {
+  border: 1px solid rgba(255, 215, 106, 0.45);
+  border-radius: 24px;
+  max-width: min(1100px, calc(100% - 32px));
+  margin-bottom: 32px;
+  background:
+    url("image/ny/firs.svg") left bottom / 300px 90px repeat-x,
+    linear-gradient(160deg, rgba(196, 23, 44, 0.28), rgba(29, 233, 182, 0.1));
+  padding-bottom: 116px;
+}
+
+@media (max-width: 640px) {
+  html.ny .ny-scene.ny-only { height: 240px; }
+  .ny-scene-title { left: 16px; right: 80px; margin: 0; font-size: 1.1em; }
+  .ny-scene-sun { width: 56px; height: 56px; right: 16px; top: 14px; }
+  .ny-convoy { gap: 48px; }
+  .ny-convoy-bear { width: 74px; }
+  .ny-convoy-santa { width: 190px; }
+  .ny-convoy-car { width: 120px; }
+  html.ny .ny-badge { font-size: 0.9em; padding: 7px 14px; gap: 8px; }
+  html.ny .ny-line.ny-only { font-size: 1.08em; }
+  html.ny header::after { height: 15px; background-size: 120px 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ny header::after { animation: none; }
+  .ny-convoy { animation: none; transform: translateX(calc(50vw - 50%)); }
+}
+
+.ny-badge img {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---- Music button: big and golden next to the greeting ---- */
+.ny-music {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 38px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.6em;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #3a1a00;
+  background: linear-gradient(120deg, #ffe58a 0%, #ffc233 55%, #ff9f1c 100%);
+  box-shadow: 0 12px 34px rgba(255, 184, 32, 0.5);
+  cursor: pointer;
+  animation: nyMusicPulse 1.8s ease-out infinite;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.ny-music:hover { transform: scale(1.04); filter: brightness(1.06); }
+
+.ny-music-icon {
+  display: inline-block;
+  font-size: 1.35em;
+  animation: nyNoteSwing 1.2s ease-in-out infinite alternate;
+}
+
+.ny-music--on {
+  color: #fff;
+  background: #0f2a4a;
+  border-color: var(--mint);
+  box-shadow: 0 0 24px rgba(29, 233, 182, 0.4);
+  animation: none;
+}
+
+@keyframes nyMusicPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 196, 51, 0.7), 0 12px 34px rgba(255, 184, 32, 0.5); }
+  70% { box-shadow: 0 0 0 20px rgba(255, 196, 51, 0), 0 12px 34px rgba(255, 184, 32, 0.5); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 196, 51, 0), 0 12px 34px rgba(255, 184, 32, 0.5); }
+}
+
+@keyframes nyNoteSwing {
+  from { transform: rotate(-14deg) scale(1); }
+  to { transform: rotate(14deg) scale(1.18); }
+}
+
+.ny-music-mini {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 130;
+  padding: 10px 16px;
+  border: 1px solid var(--mint);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: #0f2a4a;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.ny-music-mini[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .ny-music { width: 100%; padding: 14px 18px; font-size: 1.1em; gap: 10px; }
+  .ny-music-mini { right: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-music, .ny-music-icon { animation: none; }
+}
