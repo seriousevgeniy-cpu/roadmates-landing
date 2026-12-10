@@ -173,6 +173,55 @@
       nav a.nav-login { animation: none; }
     }
 
+    /* Sign-in and «install the app» sit together in the middle of the header. */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    nav a.nav-install {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 270px;
+      padding: 7px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe58a 0%, #ffc233 55%, #ff9f1c 100%);
+      color: #3a1a00;
+      line-height: 1.25;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(255, 178, 36, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    nav a.nav-install:hover {
+      color: #3a1a00;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 32px rgba(255, 178, 36, 0.55);
+    }
+
+    .nav-install-title {
+      font-size: 1.05em;
+      font-weight: 800;
+    }
+
+    .nav-install-sub {
+      font-size: 0.72em;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    /* Mid widths: everything gets tighter, the Telegram chip gives up its place. */
+    @media (max-width: 1150px) {
+      nav a.nav-login { padding: 13px 20px; font-size: 1em; }
+      nav a.nav-install { min-width: 0; padding: 6px 18px; }
+      .nav-actions { gap: 12px; }
+      header nav ul .nav-cta { display: none; }
+      header nav { column-gap: 14px; }
+    }
+
     /* Narrow screens: no room for the community links — logo left, CTA right. */
     @media (max-width: 640px) {
       header nav {
@@ -186,6 +235,20 @@
 
       header nav {
         gap: 10px;
+        flex-wrap: wrap;
+        padding: 12px 16px;
+      }
+
+      /* Phones: sign-in stays beside the logo, «install» gets its own full-width row. */
+      .nav-actions {
+        display: contents;
+      }
+
+      nav a.nav-install {
+        order: 3;
+        width: 100%;
+        padding: 8px 12px;
+        font-size: 0.9em;
       }
 
       .logo {
@@ -1331,7 +1394,13 @@
   <header>
     <nav>
       <a href="#" class="logo">RoadMates</a>
-      <a href="https://rider.roadmates.app/login?next=/profile" class="nav-login">Войти / Регистрация</a>
+      <div class="nav-actions">
+        <a href="https://rider.roadmates.app/login?next=/profile" class="nav-login">Войти / Регистрация</a>
+        <a href="https://rider.roadmates.app/install" class="nav-install">
+          <span class="nav-install-title">📲 Установить приложение</span>
+          <span class="nav-install-sub">Android · iPhone · Windows</span>
+        </a>
+      </div>
       <ul>
         <li><a href="https://vk.ru/roadmates" class="nav-vk" target="_blank">VK</a></li>
         <li><a href="#community" class="nav-cta">@roadmates_kz</a></li>
