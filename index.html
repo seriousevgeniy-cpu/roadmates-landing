@@ -1156,6 +1156,24 @@
     }
     .vpn-banner-go[hidden] { display: none; }
 
+    /* Temporary "technical works" notice (2026-12-12). Remove once the works are over. */
+    .maint-banner {
+      max-width: 960px;
+      margin: 12px auto;
+      width: calc(100% - 24px);
+      padding: 16px 18px;
+      border: 2px solid #f5a623;
+      border-radius: 12px;
+      background: rgba(245, 166, 35, 0.16);
+      color: #ffe7c2;
+      font-size: 1.2em;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .maint-banner[hidden] { display: none; }
+    .maint-banner strong { display: block; color: #ffd9a0; }
+    body.maint .vpn-banner { display: none; }
+
     /* ============ FOOTER ============ */
     footer {
       background: rgba(29, 233, 182, 0.04);
@@ -1385,6 +1403,38 @@
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/113654814" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+  <!-- Temporary "technical works" notice: shown while the API server does not answer, hides by itself. -->
+  <div class="maint-banner" id="maintBanner" role="alert" hidden>
+    <strong>Проводятся технические работы</strong>
+    Сервис временно недоступен. Восстановим работу в ближайшие часы.
+  </div>
+  <script>
+    (function () {
+      var UNTIL = Date.parse('2026-12-12T21:00:00Z'); // midnight Moscow time
+      var box = document.getElementById('maintBanner');
+      if (!box || Date.now() > UNTIL) return;
+      function show(on) {
+        box.hidden = !on;
+        document.body.classList.toggle('maint', on);
+      }
+      var slow = setTimeout(function () { show(true); }, 4000);
+      function check() {
+        var ctl = new AbortController();
+        var timer = setTimeout(function () { ctl.abort(); }, 8000);
+        function done(ok) {
+          clearTimeout(timer);
+          clearTimeout(slow);
+          show(!ok && Date.now() <= UNTIL);
+          if (!ok) setTimeout(check, 30000);
+        }
+        fetch('https://api.roadmates.app/api/health', { cache: 'no-store', signal: ctl.signal })
+          .then(function (r) { done(r.ok); })
+          .catch(function () { done(false); });
+      }
+      check();
+    })();
+  </script>
 
   <!-- VPN notice (closable; turned orange by the reachability probe, see script) -->
   <div class="vpn-banner" id="vpnBanner" role="status">
@@ -1834,7 +1884,7 @@
         warnTimer = setTimeout(function () {
           warn.style.display = 'none';
           textInput.classList.remove('date-bad');
-        }, 2500);
+        }, 4000);
       }
 
       // Auto-insert slashes as the user types digits (after the real-date check).
