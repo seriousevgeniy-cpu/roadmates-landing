@@ -1366,6 +1366,12 @@
     .role-card:nth-child(2) { animation-delay: 0.2s; }
     .role-card:nth-child(3) { animation-delay: 0.3s; }
 
+    /* Partners: names and logos only — no links, slogans or calls to action (see the advertising law). */
+    .partners-section { padding: 32px 16px 8px; text-align: center; }
+    .partners-section h2 { font-size: 1.1rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 18px; }
+    .partners-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
+    .partners-list img { height: 88px; width: auto; max-width: 100%; border-radius: 12px; display: block; }
+    @media (max-width: 640px) { .partners-list img { height: 64px; } .partners-list { gap: 12px; } }
   </style>
   <!-- New Year look: on from 1 Dec to 14 Jan by itself (see newyear.js) -->
   <link rel="stylesheet" href="newyear.css">
@@ -2239,6 +2245,16 @@
     <a href="mailto:support@roadmates.app" class="support-button">
       По вопросам технической поддержки пишите нам на почту: <strong>support@roadmates.app</strong>
     </a>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section class="partners-section" id="partners">
+    <h2>Партнёры</h2>
+    <div class="partners-list">
+      <img src="image/partners/avtopartner.webp" alt="Автомагазин «АвтоПартнёр», Абакан" width="278" height="192" loading="lazy">
+      <img src="image/partners/profi.webp" alt="Стоматологическая клиника «Профи»" width="570" height="175" loading="lazy">
+      <img src="image/partners/yurta.webp" alt="Банкетный комплекс Yurta" width="227" height="192" loading="lazy">
+    </div>
   </section>
 
   <!-- ============ FOOTER ============ -->
